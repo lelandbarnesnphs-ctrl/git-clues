@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Look up Git errors offline and find a safe first step. No account or installation needed.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Git Clues · Understand Git errors</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="clues.js"></script>
+  <script defer src="match.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <svg viewBox="0 0 36 36" width="37" height="37" aria-hidden="true">
+          <rect width="36" height="36" rx="11" fill="#ff6339"/>
+          <g fill="none" stroke="#201f20" stroke-width="2.6">
+            <path d="M12 12v12m0-2c0-8 12-1 12-10"/>
+            <circle cx="12" cy="9" r="3"/><circle cx="12" cy="27" r="3"/><circle cx="24" cy="9" r="3"/>
+          </g>
+        </svg>
+        Git Clues
+      </div>
+      <button id="contribute" class="link">Contribute <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>What did Git mean<span>?</span></h1>
+        <p>Paste an error for a plain-English explanation and a safe first step.</p>
+      </div>
+      <svg class="graph" viewBox="0 0 240 102" aria-hidden="true" fill="none">
+        <defs><pattern id="grid" height="13" width="13" patternUnits="userSpaceOnUse">
+          <circle cx="5" cy="5" r="1" fill="#dbd7ce"/>
+        </pattern></defs>
+        <rect width="240" height="102" fill="url(#grid)"/>
+        <g stroke-width="3.4" stroke-linecap="round">
+          <path d="M14 53H220" stroke="#282829"/>
+          <path d="M35 53C61 53 53 20 82 20H115C140 20 132 53 163 53" stroke="#ee542c"/>
+          <path d="M78 53C99 53 90 84 114 84H129C148 84 144 53 165 53" stroke="#268575"/>
+          <g fill="#faf9f5" stroke="#282829">
+            <circle cx="35" cy="53" r="6"/><circle cx="78" cy="53" r="6"/><circle cx="213" cy="53" r="6"/>
+            <circle cx="94" cy="20" r="6" stroke="#ee542c"/><circle cx="118" cy="84" r="6" stroke="#268575"/>
+          </g>
+          <path d="M185 69l22 22" stroke="#282829" stroke-width="10"/>
+          <circle cx="164" cy="48" r="29" fill="#fdfbf4" stroke="#282829" stroke-width="5"/>
+          <path d="M138 48h52" stroke="#282829"/>
+          <circle cx="164" cy="48" r="10" fill="#ff653d" stroke="#282829"/>
+          <path d="M147 37q3-6 10-8" stroke="#e2d9c8"/>
+        </g>
+      </svg>
+    </div>
+
+    <section class="console" aria-label="Error lookup">
+      <div class="input">
+        <span aria-hidden="true">❯</span>
+        <textarea id="input" rows="3" aria-label="Git error or keywords" placeholder="Paste Git output or type a keyword like “merge”" maxlength="40000" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+        <button id="clear" hidden aria-label="Clear input" title="Clear input">×</button>
+      </div>
+      <div class="tools">
+        <span><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6.5 8V6a3.5 3.5 0 0 1 7 0v2M10 12v3"/>
+        </svg> Stays on this device</span>
+        <button id="example"><span aria-hidden="true">↻</span> Try an example</button>
+      </div>
+    </section>
+
+    <div class="bar">
+      <h2 aria-live="polite" aria-atomic="true"><span id="heading">Error library</span> <span id="count"></span></h2>
+      <div id="filters" role="group" aria-label="Filter by category"></div>
+    </div>
+    <section id="list" aria-label="Git explanations"></section>
+    <div id="empty" hidden>
+      <h3>No matching clue yet</h3>
+      <p>Try the first error line or a keyword like “branch”. Remove names, URLs and private information before sharing a new example.</p>
+      <button class="link" id="browse">Browse all errors</button>
+    </div>
+    <footer>Git Clues <span aria-hidden="true">/</span> An offline guide. No commands run here.</footer>
+  </main>
+
+  <template id="row">
+    <details>
+      <summary>
+        <span class="tag"></span>
+        <span class="caption"><strong></strong><code></code></span>
+        <span class="toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="explanation">
+        <p class="why"></p>
+        <h3>Check first</h3>
+        <div class="command">
+          <code></code>
+          <button class="copy">Copy</button>
+        </div>
+        <h3>What to do next</h3>
+        <p class="next"></p>
+        <a class="link" target="_blank" rel="noopener noreferrer">Read the docs ↗</a>
+      </div>
+    </details>
+  </template>
+
+  <dialog aria-labelledby="guide-title">
+    <h2 id="guide-title">Add a clue</h2>
+    <p>Found a Git message we missed? Turn it into a small, testable fix.</p>
+    <ol>
+      <li>Fork Git Clues and open <code>clues.js</code>. Copy an entry.</li>
+      <li>Replace its example with a real message, removing personal details. Explain the cause and give a read-only first check.</li>
+      <li>Open <code>index.html</code> and paste the example. Run <code>node --test</code> if you have Node.js.</li>
+      <li>Open a pull request describing how you triggered the message.</li>
+    </ol>
+    <div class="actions">
+      <a href="CONTRIBUTING.md" target="_blank" rel="noopener">Contributor guide ↗</a>
+      <button id="close">Got it</button>
+    </div>
+  </dialog>
+  <noscript>Enable JavaScript for local matching, or read the entries directly in clues.js.</noscript>
+</body>
+</html>
